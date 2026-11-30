@@ -126,25 +126,26 @@
     <section id="how">
       <div class="wrap">
         <h2>How it works</h2>
-        <p class="section-lede">A small sealed controller sits between the car and the wiper motor. The remote talks to the controller, and the controller drives the motor.</p>
-        <figure class="diagram">
-          <svg viewBox="0 -30 760 280" role="img" aria-labelledby="diag-title diag-desc">
-            <title id="diag-title">System diagram</title>
-            <desc id="diag-desc">The car's wiper wiring connects to the Raincheck controller. The controller drives the wiper motor and washer pump, and connects to the remote and, on the Advanced version, the rain sensor. A bypass connects the car straight to the motor whenever Raincheck is off.</desc>
-            <g class="node"><rect x="10" y="85" width="150" height="80" rx="12"/><text x="85" y="120">Your Tesla</text><text x="85" y="142" class="sub">wiper wiring</text></g>
-            <g class="node accent"><rect x="290" y="70" width="180" height="110" rx="14"/><text x="380" y="115">Raincheck</text><text x="380" y="137" class="sub">sealed controller</text></g>
-            <g class="node"><rect x="600" y="20" width="150" height="66" rx="12"/><text x="675" y="50">Wiper motor</text><text x="675" y="70" class="sub">stock</text></g>
-            <g class="node"><rect x="600" y="164" width="150" height="66" rx="12"/><text x="675" y="194">Washer pump</text><text x="675" y="214" class="sub">stock</text></g>
-            <g class="node"><rect x="230" y="210" width="120" height="36" rx="10"/><text x="290" y="233" class="small">Remote</text></g>
-            <g class="node dashed"><rect x="410" y="210" width="140" height="36" rx="10"/><text x="480" y="233" class="small">Rain sensor (Adv.)</text></g>
-            <g class="links">
-              <path d="M160 125 H290"/><path d="M470 110 C540 110 540 53 600 53"/><path d="M470 140 C540 140 540 197 600 197"/>
-              <path d="M330 180 V210"/><path d="M440 180 V210"/>
-              <path class="bypass" d="M85 85 C85 0 675 0 675 20"/>
-            </g>
-            <text x="380" y="-12" class="note">fail-safe bypass: car → motor when Raincheck is off</text>
-          </svg>
-        </figure>
+        <p class="section-lede">Raincheck plugs in between your Tesla's wiring and the stock wiper motor and washer pump. The controller in the cabin, and the rain sensor on the Advanced version, connect to Raincheck, and Raincheck runs the wipers.</p>
+        <div class="system-tabs" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="Wiring diagram">
+            <button role="tab" id="tab-stock" aria-controls="panel-stock" aria-selected="false" tabindex="-1">Stock</button>
+            <button role="tab" id="tab-raincheck" aria-controls="panel-raincheck" aria-selected="true">With Raincheck</button>
+          </div>
+          <figure class="tab-panel" role="tabpanel" id="panel-stock" aria-labelledby="tab-stock" hidden>
+            <picture>
+              <source type="image/webp" srcset="assets/media/raincheck-before-1000.webp 1000w, assets/media/raincheck-before-2000.webp 2000w" sizes="(max-width: 1120px) 100vw, 1080px">
+              <img src="assets/media/raincheck-before-1000.png" srcset="assets/media/raincheck-before-1000.png 1000w, assets/media/raincheck-before-2000.png 2000w" sizes="(max-width: 1120px) 100vw, 1080px" width="2000" height="850" loading="lazy" alt="Stock wiring: your Tesla's wiring runs straight to the wiper motor and the washer pump.">
+            </picture>
+          </figure>
+          <figure class="tab-panel" role="tabpanel" id="panel-raincheck" aria-labelledby="tab-raincheck">
+            <picture>
+              <source type="image/webp" srcset="assets/media/raincheck-after-1000.webp 1000w, assets/media/raincheck-after-2000.webp 2000w" sizes="(max-width: 1120px) 100vw, 1080px">
+              <img src="assets/media/raincheck-after-1000.png" srcset="assets/media/raincheck-after-1000.png 1000w, assets/media/raincheck-after-2000.png 2000w" sizes="(max-width: 1120px) 100vw, 1080px" width="2000" height="720" loading="lazy" alt="With Raincheck: your Tesla's wiring plugs into Raincheck, which connects to the wiper motor, the washer pump, and the controller and rain sensor inside the car.">
+            </picture>
+          </figure>
+          <p class="fine diagram-note">Illustration, not to scale.</p>
+        </div>
         <div class="steps">
           <div class="step"><span class="num">1</span><h3>Car stays in charge by default</h3><p>At power-up, and any time the remote isn't connected, the car's own wiper commands go straight through to the motor.</p></div>
           <div class="step"><span class="num">2</span><h3>Turn the knob, Raincheck takes over</h3><p>When the remote is active, Raincheck drives the motor from your knob and buttons instead.</p></div>
