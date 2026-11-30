@@ -31,6 +31,10 @@ Edit the `SETTINGS` block at the top of `assets/js/main.js`:
 
 Each sign-up includes the email, Tesla model, year and which version they're interested in. The free plan has a monthly submission limit; check Formspree's current plans.
 
+## Browser caching
+
+GitHub Pages lets browsers keep `style.css` and `main.js` for 10 minutes, so after a change some visitors would still run the old files. `index.html` links them with a version number (`style.css?v=2`, `main.js?v=2`). **Whenever you change the CSS or JavaScript, bump that number in both links** so browsers fetch the new files right away.
+
 ## Preview locally
 
 ```
