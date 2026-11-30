@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raincheck · Physical wiper control for Tesla</title>
+  <meta name="description" content="Raincheck adds a real wiper knob to your Tesla: five intermittent speeds, low and high, a washer that cleans the whole windshield, and an optional infrared rain sensor. The car's own controls still work as a fallback.">
+  <meta name="theme-color" content="#0b1520">
+  <meta property="og:title" content="Raincheck · Physical wiper control for Tesla">
+  <meta property="og:description" content="A real wiper knob for your Tesla, with the stock controls kept as a fallback.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="Raincheck home">
+        <img src="assets/img/favicon.svg" alt="" width="28" height="28">
+        <span>Raincheck</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#versions">Versions</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-small" href="#versions">Pre-order</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">For Tesla Model 3, Y, S and X · Pre-order</p>
+          <h1>Wipers you can actually control.</h1>
+          <p class="lede">Raincheck gives your Tesla the wipers every other car has: a real knob with five intermittent speeds, a washer that cleans the whole windshield, and an optional infrared rain sensor for auto mode. If Raincheck is ever off, your car's own wiper controls work just as they did before.</p>
+          <div class="cta-row">
+            <a class="btn" href="#versions">See versions</a>
+            <a class="btn btn-ghost" href="#how">How it works</a>
+          </div>
+          <p class="fine">First batch in development. Pricing and ship date announced before pre-orders open.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 400 260" class="wiper-svg">
+            <defs>
+              <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1d3a52"/>
+                <stop offset="1" stop-color="#0e2234"/>
+              </linearGradient>
+            </defs>
+            <path d="M20 240 Q200 10 380 240 Z" fill="url(#glass)" stroke="#2c5674" stroke-width="2"/>
+            <g class="drops">
+              <circle cx="120" cy="150" r="3"/><circle cx="160" cy="110" r="2.5"/><circle cx="230" cy="130" r="3"/>
+              <circle cx="280" cy="170" r="2"/><circle cx="190" cy="180" r="2.5"/><circle cx="90" cy="200" r="2"/>
+              <circle cx="310" cy="205" r="2.5"/><circle cx="250" cy="95" r="2"/><circle cx="145" cy="210" r="2"/>
+            </g>
+            <g class="wiper">
+              <line x1="200" y1="238" x2="200" y2="70" stroke="#d7e6f2" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="200" cy="238" r="9" fill="#d7e6f2"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="band" id="why">
+      <div class="wrap">
+        <h2>Why Raincheck</h2>
+        <p class="section-lede">Three things Tesla gets wrong about wipers, fixed.</p>
+        <div class="highlights">
+          <article class="highlight">
+            <p class="big-stat">30 s <span>to</span> 3 s</p>
+            <h3>Real intermittent wipers</h3>
+            <p>Five intermittent speeds, <strong>30, 20, 10, 8 and 3 seconds</strong>, on a knob, like the stalk on just about every other car on the road. In our testing, the Model 3's slowest intermittent setting wipes about every 5 seconds, so a light drizzle means constant wiping across dry glass.</p>
+          </article>
+          <article class="highlight">
+            <p class="big-stat">Full <span>wet</span> sweep</p>
+            <h3>A washer that cleans the whole windshield</h3>
+            <p>The washer stops spraying partway through the first wipe, so the lower-left corner gets wiped dry on every wash. Those dry passes wear that part of the blade, and soon it stops clearing that corner even in normal rain. Raincheck keeps the washer running for the whole sweep, so the entire windshield gets cleaned and the blades keep wiping cleanly. <a href="#dry-corner">See the video</a>.</p>
+          </article>
+          <article class="highlight">
+            <p class="big-stat">IR <span>rain sensor</span></p>
+            <h3>Auto wipers that sense rain directly</h3>
+            <p>Raincheck Advanced uses a dedicated infrared rain sensor on the windshield, the same kind of sensor most cars use. It measures the water on the glass directly, instead of inferring rain from camera images the way Tesla does.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROOF: DRY CORNER -->
+    <section id="dry-corner">
+      <div class="wrap">
+        <h2>See it for yourself: the worn corner</h2>
+        <p class="section-lede">We filmed our stock Model 3 wiping in ordinary rain. Every time the washer runs, the spray stops before the blades finish their first sweep, so the lower-left corner gets wiped dry. Over time those dry passes wear that part of the blade, and now it leaves a hazy, uncleared arc in that corner on every wipe, right in the driver's sightline.</p>
+        <div class="proof">
+          <figure class="proof-video">
+            <video src="assets/media/windshield-dry-corner.mp4" poster="assets/media/windshield-dry-corner-poster.jpg" muted loop playsinline controls preload="metadata" width="720" height="1280">
+              Your browser can't play this video.
+            </video>
+            <figcaption>Stock Model 3 in normal rain: watch the lower-left corner after each wipe.</figcaption>
+          </figure>
+          <div class="proof-photos">
+            <figure>
+              <img src="assets/media/windshield-dry-corner-closeup.jpg" alt="Close-up of the lower-left corner of a Model 3 windshield in rain, showing a hazy arc the worn wiper blade fails to clear." width="1200" height="667" loading="lazy">
+              <figcaption>Close-up: the arc along the bottom-left edge that the worn blade no longer clears.</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/media/windshield-after-wash.jpg" alt="Driver's view through a Model 3 windshield in rain, with the uncleared lower-left corner visible above the dash." width="1400" height="1089" loading="lazy">
+              <figcaption>Driver's view in rain. Raincheck keeps the washer spraying for the whole sweep, so that corner never gets wiped dry.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <p class="section-lede">A small sealed controller sits between the car and the wiper motor. The remote talks to the controller, and the controller drives the motor.</p>
+        <figure class="diagram">
+          <svg viewBox="0 -30 760 280" role="img" aria-labelledby="diag-title diag-desc">
+            <title id="diag-title">System diagram</title>
+            <desc id="diag-desc">The car's wiper wiring connects to the Raincheck controller. The controller drives the wiper motor and washer pump, and connects to the remote and, on the Advanced version, the rain sensor. A bypass connects the car straight to the motor whenever Raincheck is off.</desc>
+            <g class="node"><rect x="10" y="85" width="150" height="80" rx="12"/><text x="85" y="120">Your Tesla</text><text x="85" y="142" class="sub">wiper wiring</text></g>
+            <g class="node accent"><rect x="290" y="70" width="180" height="110" rx="14"/><text x="380" y="115">Raincheck</text><text x="380" y="137" class="sub">sealed controller</text></g>
+            <g class="node"><rect x="600" y="20" width="150" height="66" rx="12"/><text x="675" y="50">Wiper motor</text><text x="675" y="70" class="sub">stock</text></g>
+            <g class="node"><rect x="600" y="164" width="150" height="66" rx="12"/><text x="675" y="194">Washer pump</text><text x="675" y="214" class="sub">stock</text></g>
+            <g class="node"><rect x="230" y="210" width="120" height="36" rx="10"/><text x="290" y="233" class="small">Remote</text></g>
+            <g class="node dashed"><rect x="410" y="210" width="140" height="36" rx="10"/><text x="480" y="233" class="small">Rain sensor (Adv.)</text></g>
+            <g class="links">
+              <path d="M160 125 H290"/><path d="M470 110 C540 110 540 53 600 53"/><path d="M470 140 C540 140 540 197 600 197"/>
+              <path d="M330 180 V210"/><path d="M440 180 V210"/>
+              <path class="bypass" d="M85 85 C85 0 675 0 675 20"/>
+            </g>
+            <text x="380" y="-12" class="note">fail-safe bypass: car → motor when Raincheck is off</text>
+          </svg>
+        </figure>
+        <div class="steps">
+          <div class="step"><span class="num">1</span><h3>Car stays in charge by default</h3><p>At power-up, and any time the remote isn't connected, the car's own wiper commands go straight through to the motor.</p></div>
+          <div class="step"><span class="num">2</span><h3>Turn the knob, Raincheck takes over</h3><p>When the remote is active, Raincheck drives the motor from your knob and buttons instead.</p></div>
+          <div class="step"><span class="num">3</span><h3>Fails back to stock</h3><p>A hardware bypass hands control back to the car whenever Raincheck is unpowered, resetting or faulted, so your wipers keep working.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="band" id="features">
+      <div class="wrap">
+        <h2>Features</h2>
+        <div class="cards">
+          <article class="card"><h3>Mode knob</h3><p>Off, five intermittent delays (30, 20, 10, 8 and 3&nbsp;s), continuous low and continuous high. The mode you left it in comes back when the car wakes.</p></article>
+          <article class="card"><h3>Smart intermittent</h3><p>Speed up the delay and it wipes right away. Slow it down and the time already waited still counts, so there's no long pause.</p></article>
+          <article class="card"><h3>Single wipe</h3><p>One press, one wipe, from Off or any intermittent setting. In intermittent, the delay restarts from that wipe.</p></article>
+          <article class="card"><h3>Blade-change position</h3><p>Raises the wipers out from under the hood edge so you can swap blades, then parks them again with another press.</p></article>
+          <article class="card"><h3>Full-sweep wash</h3><p>The washer sprays for the whole wipe, so no corner gets wiped dry. Hold the button to keep washing, then a few wipes clear the glass. The car's own washer control still works too.</p></article>
+          <article class="card"><h3>Built for the cowl</h3><p>The controller is fully potted in a compact sealed enclosure, with every wire sealed in, made for the space under the hood.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERSIONS -->
+    <section id="versions">
+      <div class="wrap">
+        <h2>Choose your version</h2>
+        <p class="section-lede">Both versions use the same controller and remote. Advanced adds the rain sensor for automatic wiping.</p>
+        <div class="versions">
+          <article class="version">
+            <h3>Raincheck Basic</h3>
+            <p class="price" data-price="basic">Price TBA</p>
+            <ul class="ticks">
+              <li>Sealed controller</li>
+              <li>Wired remote with mode knob and buttons</li>
+              <li>Five intermittent speeds (30 to 3&nbsp;s), low and high</li>
+              <li>Full-sweep washer, single wipe and blade-change</li>
+              <li>Fail-safe bypass to stock controls</li>
+            </ul>
+            <a class="btn btn-block" data-store="basic" href="#notify">Pre-orders opening soon</a>
+          </article>
+          <article class="version featured">
+            <p class="tag">Automatic</p>
+            <h3>Raincheck Advanced</h3>
+            <p class="price" data-price="advanced">Price TBA</p>
+            <ul class="ticks">
+              <li>Everything in Basic</li>
+              <li>Infrared rain sensor, the type most cars use</li>
+              <li>Auto mode that sets the wipe rate from the water on the glass</li>
+            </ul>
+            <a class="btn btn-block" data-store="advanced" href="#notify">Pre-orders opening soon</a>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare">
+            <caption>Compare versions</caption>
+            <thead><tr><th scope="col">Feature</th><th scope="col">Basic</th><th scope="col">Advanced</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Wired remote with mode knob</th><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">Five intermittent speeds: 30 / 20 / 10 / 8 / 3 s</th><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">Continuous low and high</th><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">Full-sweep washer</th><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">Single wipe</th><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">Blade-change position</th><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">Fail-safe bypass to stock controls</th><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">Infrared rain sensor and auto mode</th><td aria-label="Not included">—</td><td>✓</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALL / COMPATIBILITY -->
+    <section class="band" id="install">
+      <div class="wrap two-col">
+        <div>
+          <h2>Compatibility</h2>
+          <ul class="plain">
+            <li><strong>Model 3:</strong> the car Raincheck is being developed and tested on. Supported years will be listed here before pre-orders open.</li>
+            <li><strong>Model Y, Model S and Model X:</strong> planned. They're expected to use a wiper system similar to the Model 3's, so Raincheck is being designed to support all four. We'll confirm each model and year on a real car before listing it as supported.</li>
+            <li>Not sure about your car? <a href="#notify">Tell us your model and year</a> and we'll let you know.</li>
+            <li>Powered from the wiper circuit, so Raincheck switches off with the car when it sleeps.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Installation</h2>
+          <ol class="plain">
+            <li>Mount the sealed controller in the cowl area under the hood.</li>
+            <li>Connect it between the car's wiper wiring and the wiper motor and washer pump.</li>
+            <li>Route the remote's cable into the cabin and mount the remote.</li>
+            <li>Advanced: mount the rain sensor and connect it to the same cable.</li>
+          </ol>
+          <p class="fine">A full step-by-step guide with photos ships with every unit and will be posted here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="wrap narrow">
+        <h2>FAQ</h2>
+        <details><summary>Do my car's own wiper controls still work?</summary><p>Yes. Whenever the remote isn't connected, the car's commands pass straight through. If Raincheck loses power or resets, a hardware bypass connects the car directly to the motor.</p></details>
+        <details><summary>Will the car show a wiper warning?</summary><p>Raincheck is designed to keep answering the car the way the stock motor does, so the car still sees a working wiper. We'll confirm this on every supported model year during testing.</p></details>
+        <details><summary>Does it change anything in the car's software?</summary><p>No. Raincheck is hardware that sits in the wiper wiring. Nothing is flashed or changed on the car.</p></details>
+        <details><summary>Can I go back to stock?</summary><p>Yes. Remove Raincheck and reconnect the original wiring. Leaving it unpowered also returns the car to stock behavior through the bypass.</p></details>
+        <details><summary>When will it ship?</summary><p>The first batch is in development. We'll announce pricing and a ship date before taking pre-orders. If that date slips, you can cancel for a full refund.</p></details>
+        <details><summary>Which Teslas does it work with?</summary><p>Raincheck is being developed on the Model 3, with Model Y, Model S and Model X planned. Each model and year is confirmed on a real car before we list it as supported, so check the Compatibility section before you order.</p></details>
+        <details><summary>Is this made by Tesla?</summary><p>No. Raincheck is an independent product and isn't affiliated with or endorsed by Tesla.</p></details>
+      </div>
+    </section>
+
+    <!-- NOTIFY -->
+    <section class="band notify" id="notify">
+      <div class="wrap narrow">
+        <h2 class="center">Get notified</h2>
+        <p class="center">Pre-orders aren't open yet. Leave your email and we'll tell you when they open, and when your car is confirmed.</p>
+        <form class="notify-form" id="notify-form" method="POST" novalidate>
+          <div class="field field-wide">
+            <label for="nf-email">Email</label>
+            <input id="nf-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="nf-model">Your Tesla</label>
+            <select id="nf-model" name="model">
+              <option value="">Choose…</option>
+              <option>Model 3</option>
+              <option>Model Y</option>
+              <option>Model S</option>
+              <option>Model X</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="nf-year">Year</label>
+            <input id="nf-year" name="year" type="text" inputmode="numeric" maxlength="4" placeholder="e.g. 2021">
+          </div>
+          <div class="field field-wide">
+            <label for="nf-version">Interested in</label>
+            <select id="nf-version" name="version">
+              <option value="">Not sure yet</option>
+              <option>Raincheck Basic</option>
+              <option>Raincheck Advanced</option>
+            </select>
+          </div>
+          <!-- Spam trap: real visitors never see or fill this -->
+          <input type="text" name="_gotcha" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="_subject" value="Raincheck: notify me">
+          <button class="btn field-wide" type="submit">Notify me</button>
+          <p class="form-status field-wide" role="status" aria-live="polite"></p>
+          <p class="fine field-wide">We only use your email to tell you about Raincheck, and you can ask us to remove it at any time.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="brand"><img src="assets/img/favicon.svg" alt="" width="22" height="22"><span>Raincheck</span></p>
+        <p class="fine">© <span data-year>2026</span> Raincheck. All rights reserved.</p>
+      </div>
+      <p class="fine legal">Raincheck is an independent product. It is not affiliated with, endorsed by or sponsored by Tesla, Inc. Tesla, Model 3, Model Y, Model S and Model X are trademarks of Tesla, Inc., used here only to describe compatibility. Installing Raincheck modifies your vehicle's wiper wiring; follow the install guide and your local regulations.</p>
+    </div>
+  </footer>
+</body>
+</html>
