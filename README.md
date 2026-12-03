@@ -31,9 +31,33 @@ Edit the `SETTINGS` block at the top of `assets/js/main.js`:
 
 Each sign-up includes the email, Tesla model, year and which version they're interested in. The free plan has a monthly submission limit; check Formspree's current plans.
 
+## Visitor and click tracking (GoatCounter)
+
+1. Sign up at https://www.goatcounter.com and pick a site code (this site uses `aricbeaver`, dashboard at `https://aricbeaver.goatcounter.com`).
+2. Put that code in `goatcounter` in the `SETTINGS` block of `assets/js/main.js`. Empty means no tracking at all.
+3. In GoatCounter's settings, consider ignoring your own visits (Settings → "Ignore IPs", or open `https://aricbeaver.goatcounter.com/ignore` once in each of your browsers).
+
+GoatCounter uses no cookies, so no consent banner is needed. It doesn't count visits from `localhost` or a page opened as a file, so local previews don't pollute the numbers.
+
+What gets counted:
+
+| In the dashboard | Means |
+|---|---|
+| `/` and other pages | Page views, with referrer, country, browser and screen size |
+| `nav/…`, `hero/…` | Menu and hero button clicks |
+| `pre-order/basic`, `pre-order/advanced` | Pre-order button clicks (the key "intent" numbers) |
+| `diagram/…` | Stock / With Raincheck tab clicks |
+| `why/see-the-video`, `video/dry-corner-play` | Video link clicks and first play |
+| `faq/…` | Which FAQ questions people open |
+| `install/tell-us-your-car` | Compatibility link clicks |
+| `outbound/<site>` | Clicks on links that leave the site (e.g. Big Cartel) |
+| `signup`, `signup/model/…`, `signup/version/…` | Successful sign-ups, and which car and version (never the email) |
+
+To track another button or link, add `data-track="section/name"` to it in `index.html`.
+
 ## Browser caching
 
-GitHub Pages lets browsers keep `style.css` and `main.js` for 10 minutes, so after a change some visitors would still run the old files. `index.html` links them with a version number (`style.css?v=2`, `main.js?v=2`). **Whenever you change the CSS or JavaScript, bump that number in both links** so browsers fetch the new files right away.
+GitHub Pages lets browsers keep `style.css` and `main.js` for 10 minutes, so after a change some visitors would still run the old files. `index.html` links them with a version number (currently `style.css?v=3`, `main.js?v=3`). **Whenever you change the CSS or JavaScript, bump that number in both links** so browsers fetch the new files right away.
 
 ## Preview locally
 

@@ -15,9 +15,62 @@ const SETTINGS = {
   // Formspree form endpoint for the "Get notified" form, e.g. "https://formspree.io/f/abcdwxyz".
   // Empty: the form shows a "not open yet" message instead of sending.
   formspree: "https://formspree.io/f/xoedovjl",
+  // GoatCounter site code: the "raincheck" in https://raincheck.goatcounter.com.
+  // Empty: no visitor or click tracking at all.
+  goatcounter: "aricbeaver",
 };
 
+// ============================================================
+// Analytics (GoatCounter: no cookies, so no consent banner needed).
+// Page views are counted automatically. Clicks on anything with a
+// data-track="name" attribute, outbound links, FAQ opens, video plays
+// and sign-ups are counted as events. Nothing is counted on localhost
+// or when the page is opened as a file.
+// ============================================================
+if (SETTINGS.goatcounter) {
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://gc.zgo.at/count.js";
+  s.dataset.goatcounter = `https://${SETTINGS.goatcounter}.goatcounter.com/count`;
+  document.head.appendChild(s);
+}
+
+function track(name, title) {
+  if (window.goatcounter && typeof window.goatcounter.count === "function") {
+    window.goatcounter.count({ path: name, title: title || name, event: true });
+  }
+}
+
+const slug = (text) => text.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "none";
+
 document.addEventListener("DOMContentLoaded", () => {
+  // Click tracking: tagged elements, plus any link that leaves the site
+  document.addEventListener("click", (e) => {
+    const tagged = e.target.closest("[data-track]");
+    if (tagged) {
+      track(tagged.dataset.track, tagged.textContent.trim());
+      return;
+    }
+    const link = e.target.closest("a[href]");
+    if (link && link.hostname && link.hostname !== location.hostname) {
+      track(`outbound/${link.hostname}`, link.href);
+    }
+  });
+
+  // FAQ: which questions people open
+  document.querySelectorAll("#faq details").forEach((d) => {
+    d.addEventListener("toggle", () => {
+      if (d.open) {
+        const q = d.querySelector("summary").textContent;
+        track(`faq/${slug(q)}`, q);
+      }
+    });
+  });
+
+  // Dry-corner video: first play per page view
+  const video = document.querySelector("#dry-corner video");
+  if (video) video.addEventListener("play", () => track("video/dry-corner-play", "Dry corner video played"), { once: true });
+
   // Buy / pre-order buttons
   document.querySelectorAll("[data-store]").forEach((a) => {
     const url = SETTINGS.store[a.dataset.store];
@@ -66,6 +119,12 @@ document.addEventListener("DOMContentLoaded", () => {
           headers: { Accept: "application/json" },
         });
         if (res.ok) {
+          // Count the sign-up and which car/version, never the email
+          const model = form.querySelector("#nf-model").value;
+          const version = form.querySelector("#nf-version").value;
+          track("signup", "Notify sign-up");
+          track(`signup/model/${slug(model)}`, model || "No model chosen");
+          track(`signup/version/${slug(version)}`, version || "Not sure yet");
           form.reset();
           status.textContent = "Thanks, you're on the list. We'll email you when pre-orders open.";
           status.className = "form-status field-wide ok";
